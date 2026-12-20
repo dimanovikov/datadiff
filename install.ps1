@@ -27,6 +27,7 @@ try {
     Expand-Archive (Join-Path $tmp $asset) -DestinationPath $tmp
     New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
     Copy-Item (Join-Path $tmp 'datadiff.exe') (Join-Path $InstallDir 'datadiff.exe') -Force
+    Copy-Item (Join-Path $InstallDir 'datadiff.exe') (Join-Path $InstallDir 'kubectl-datadiff.exe') -Force
 } finally {
     Remove-Item -Recurse -Force $tmp
 }
@@ -37,3 +38,4 @@ if ($userPath -notlike "*$InstallDir*") {
     Write-Host "Added $InstallDir to the user PATH (restart the terminal to pick it up)"
 }
 Write-Host "Installed datadiff $tag to $InstallDir\datadiff.exe"
+Write-Host "Also installed kubectl-datadiff $tag to $InstallDir\kubectl-datadiff.exe"
