@@ -1,3 +1,4 @@
 # Fetched by scripts/install.js at install time, never committed.
 bin/datadiff
 bin/datadiff.exe
+bin/kubectl-datadiff.exe

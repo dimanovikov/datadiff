@@ -8,7 +8,7 @@
   "bugs": { "url": "https://github.com/dimanovikov/datadiff/issues" },
   "license": "(MIT OR Apache-2.0)",
   "author": "Dima Novikov",
-  "bin": { "datadiff": "bin/datadiff.js" },
+  "bin": { "datadiff": "bin/datadiff.js", "kubectl-datadiff": "bin/kubectl-datadiff.js" },
   "files": ["bin/", "scripts/", "README.md"],
   "scripts": { "postinstall": "node scripts/install.js" },
   "engines": { "node": ">=18" },
