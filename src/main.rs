@@ -12,7 +12,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use anyhow::{bail, Context};
-use clap::Parser;
+use clap::{CommandFactory, Parser};
 
 use output::OutputFormat;
 use parse::Format;
@@ -116,6 +116,11 @@ enum Sub {
         input: PathBuf,
         /// Output file (created or overwritten).
         output: PathBuf,
+    },
+    /// Print a shell completion script for the given shell to stdout.
+    Completions {
+        /// Shell to generate the completion script for.
+        shell: clap_complete::Shell,
     },
 }
 
@@ -390,6 +395,12 @@ fn run_patch(cli: &Cli, file: &Path, patch_path: &Path) -> anyhow::Result<()> {
     Ok(())
 }
 
+fn run_completions(shell: clap_complete::Shell) -> anyhow::Result<()> {
+    let mut cmd = Cli::command();
+    clap_complete::generate(shell, &mut cmd, "datadiff", &mut std::io::stdout());
+    Ok(())
+}
+
 fn run_convert(cli: &Cli, input: &Path, output: &Path) -> anyhow::Result<()> {
     let in_format = match cli.format {
         Some(f) => f,
@@ -496,6 +507,7 @@ fn main() -> ExitCode {
     let result = match &cli.command {
         Some(Sub::Patch { file, patch }) => run_patch(&cli, file, patch).map(|_| 0),
         Some(Sub::Convert { input, output }) => run_convert(&cli, input, output).map(|_| 0),
+        Some(Sub::Completions { shell }) => run_completions(*shell).map(|_| 0),
         Some(Sub::GitDiff {
             path,
             old_file,
