@@ -64,6 +64,14 @@ async function main() {
 
   if (process.platform !== "win32") {
     fs.chmodSync(path.join(vendor, "datadiff"), 0o755);
+  } else {
+    // Windows cannot set argv[0] of a spawned process, so the kubectl shim
+    // runs a copy named kubectl-datadiff.exe; the binary then starts as the
+    // plugin by its path name.
+    fs.copyFileSync(
+      path.join(vendor, "datadiff.exe"),
+      path.join(vendor, "kubectl-datadiff.exe"),
+    );
   }
 }
 
