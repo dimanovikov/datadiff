@@ -44,8 +44,10 @@ tar -xzf "$tmp/datadiff.tar.gz" -C "$tmp"
 mkdir -p "$INSTALL_DIR"
 mv "$tmp/datadiff" "$INSTALL_DIR/datadiff"
 chmod +x "$INSTALL_DIR/datadiff"
+ln -sf datadiff "$INSTALL_DIR/kubectl-datadiff"
 
 echo "Installed datadiff $tag to $INSTALL_DIR/datadiff"
+echo "Also installed kubectl-datadiff $tag to $INSTALL_DIR/kubectl-datadiff"
 case ":$PATH:" in
     *":$INSTALL_DIR:"*) ;;
     *) echo "note: $INSTALL_DIR is not in PATH — add it, e.g.: export PATH=\"$INSTALL_DIR:\$PATH\"" ;;
