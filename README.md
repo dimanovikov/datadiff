@@ -509,6 +509,31 @@ Since parsing does not retain the XML root element name, written XML is
 always wrapped in `<root>`. Such mismatches are reported as errors (exit
 code 2).
 
+### Shell completions
+
+`datadiff completions <shell>` prints a completion script for bash, zsh,
+fish, powershell or elvish to stdout. Load it for the current shell, or save
+it where your shell picks up completions automatically:
+
+```sh
+# bash: current shell only (or save the output into a bash-completion directory)
+source <(datadiff completions bash)
+
+# zsh: needs the completion system (`compinit`) initialized
+datadiff completions zsh > "${fpath[1]}/_datadiff"
+
+# fish
+datadiff completions fish > ~/.config/fish/completions/datadiff.fish
+
+# elvish: append to rc.elv so it loads in every new shell
+datadiff completions elvish >> ~/.config/elvish/rc.elv
+```
+
+```powershell
+# PowerShell: append to your profile so it loads in every new shell
+datadiff completions powershell >> $PROFILE
+```
+
 ### Risk policies for CI (`--fail-on`)
 
 In CI you often want the gate to fail only on *risky* changes, not on
